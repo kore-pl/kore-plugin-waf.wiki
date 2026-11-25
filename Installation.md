@@ -1,17 +1,26 @@
-# 安装与构建
+# kore-plugin-waf · 安装
 
-独立 Go 模块，只依赖 `kore/pkg/pluginapi` 与标准库，不引入第三方依赖、不提交 `go.work` 与跨仓 `replace`。Go 1.26。
+内容忠实摘自仓库 [README.md](https://github.com/kore-pl/kore-plugin-waf#readme)。
 
-```sh
-git clone https://github.com/kore-pl/kore-plugin-waf.git
-cd kore-plugin-waf
-make build          # 产出 bin/waf
-make check          # gofmt → go vet → go test
-make dist           # 产出 dist/waf-<版本>.tar.gz + .sha256
-```
+README 无独立对应章节；完整说明见 [使用](Usage) 与 [README](https://github.com/kore-pl/kore-plugin-waf#readme)。
 
-构建基线：`CGO_ENABLED=0 GOWORK=off GOAMD64=v1 -trimpath -buildvcs=false -ldflags="-s -w"`。产物是静态单二进制。`make dist` 位级可复现（条目固定、mtime/owner/group/mode 归一、`gzip -9n`），同一源码两次打包 sha256 一致。
 
-## 提权前置
 
-数据面写操作需要宿主提供 ADR-0018 的 root-action 通道（声明 `requires_root: true`、12 个 nft 语句 root_actions，全部 `irreversible:false`）。没有通道时 `waf.toggle` / `waf.ban` 等写方法回 `E_NEED_ROOT` + hint，不会静默成功。nft 需要 1.1.6 及以上（老版本缺 meter / ct count 时回 `E_UNSUPPORTED` + 原始 stderr）。
+## 章节导航
+
+- [1. 方法面（10 个业务方法 + 配置契约）](Configuration#1-方法面-10-个业务方法-配置契约)
+- [2. 引擎检测策略](Usage#2-引擎检测策略)
+- [3. 规则计数口径](Usage#3-规则计数口径)
+- [4. 拦截日志](Usage#4-拦截日志)
+- [5. 配置契约](Configuration#5-配置契约)
+- [6. 数据面：真实 nft 规则（root 动作，ADR-0018 / ADR-0022）](Usage#6-数据面-真实-nft-规则-root-动作-adr-0018-adr-0022)
+- [7. 降级矩阵（无引擎 / 无 nft / 无权限）](FAQ#7-降级矩阵-无引擎-无-nft-无权限)
+- [8. 测试与已验证范围（诚实披露）](FAQ#8-测试与已验证范围-诚实披露)
+- [9. 打包与可复现](Usage#9-打包与可复现)
+- [10. 版本历史](Changelog#10-版本历史)
+- [开源与贡献](FAQ#开源与贡献)
+
+
+## 相关页面
+
+[首页](Home) · [安装](Installation) · [配置](Configuration) · [使用](Usage) · [常见问题](FAQ) · [变更记录](Changelog)
